@@ -472,4 +472,7 @@ typedef struct
 //USART Driver Header file
 #include "STM32_USART_Driver.h"
 
+//TIMER Driver Header file
+#include "STM32_TIMER.h"
+
 #endif /* INC_STM32_DRIVER_H_ */

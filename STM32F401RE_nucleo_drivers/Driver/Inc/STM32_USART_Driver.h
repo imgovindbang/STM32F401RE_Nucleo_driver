@@ -18,7 +18,7 @@ typedef struct
 typedef struct
 {
 	uint8_t USART_Mode;
-	uint8_t USART_Baudrate;
+	uint32_t USART_Baudrate;
 	uint8_t USART_StopBits;
 	uint8_t USART_WordLength;
 	uint8_t USART_ParityControl;

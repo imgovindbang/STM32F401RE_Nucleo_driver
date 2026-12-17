@@ -15,6 +15,7 @@
 											 (x == GPIOE) ? 4 : \
 											 (x == GPIOH) ? 7 : 0)
 
+
 typedef struct
 {
 	uint8_t GPIO_PinNum;				/*GPIO pin number   < @GPIO PIN MODES > */
@@ -26,12 +27,16 @@ typedef struct
 
 }GPIO_PeriConfig;
 
+
+
+
+
 //To handle the GPIO
 
 typedef struct
 {
 	GPIO_Registers *pGPIO;                      //This holds the base address for GPIO which the port belong
-	GPIO_PeriConfig GPIO_PinConfig;		   //This holds the GPIO pin setting
+	GPIO_PeriConfig GPIO_PinConfig;		   		//This holds the GPIO pin setting
 }GPIO_Handle;
 
 
@@ -156,11 +161,10 @@ void GPIO_PinWrite(GPIO_Registers *pGPIOx, uint8_t Pin_Number, uint8_t Value);
 void GPIO_PortWrite(GPIO_Registers *pGPIOx, uint16_t Value);
 void GPIO_TogglePin(GPIO_Registers *pGPIOx, uint8_t Pin_Number);
 
-//GPIO Alternate function
-void GPIO_Altfun(GPIO_Registers *pGPIOx, uint8_t Pinnumber);
 
 //GPIO Interrupt handling
-void GPIO_IRQConfig(uint16_t IRQnumber,uint16_t IRQpriority, uint8_t ENorDI);
+void GPIO_IRQIntrConfig(uint16_t IRQnumber, uint8_t ENorDI);
+void GPIO_IRQPrioConfig(uint16_t IRQnumber,uint32_t IRQpriority);
 void GPIO_IRQHandle(uint16_t Pinnumber);
 
 

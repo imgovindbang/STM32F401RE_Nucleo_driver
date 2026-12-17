@@ -25,6 +25,10 @@ void GPIO_Peri_Clk_Enable(GPIO_Registers *pGPIOx)
 	}
 }
 
+
+
+
+
 void GPIO_Peri_Clk_Disable(GPIO_Registers *pGPIOx)
 {
 	if(pGPIOx == GPIOA){
@@ -195,7 +199,7 @@ void GPIO_TogglePin(GPIO_Registers *pGPIOx, uint8_t Pin_Number)
 //GPIO Interrupt handling
 void GPIO_IRQIntrConfig(uint16_t IRQnumber, uint8_t ENorDI)
 {
-	if(ENorDI == ENABLE)
+	if(ENorDI)
 	{
 		if(IRQnumber < 32)
 		{

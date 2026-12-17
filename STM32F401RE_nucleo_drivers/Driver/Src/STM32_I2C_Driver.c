@@ -217,10 +217,8 @@ uint8_t I2C_GetFlagStatus(I2C_Registers *pI2C, uint32_t FlagName)
 	if(pI2C -> I2C_SR1 & FlagName)
 	{
 		return FLAG_SET;
-	}else
-	{
-		return FLAG_RESET;
 	}
+	return FLAG_RESET;
 }
 
 //I2C peripheral clock control
@@ -332,19 +330,19 @@ void I2C_DeInit(I2C_Registers *pI2C)
 
 /* Data Send and Received API*/
 
-void I2C_MasterSendData(I2C_Handle *pI2CHandle, uint8_t *TxBuffer , uint32_t Len, uint8_t SlaveAddress, uint8_t sr)
+void I2C_MasterSendData(I2C_Handle *pI2CHandle, uint8_t *TxBuffer , uint32_t Len, uint8_t SlaveAddress)
 {
 	 //1. Generate Start condition
 	I2C_GetStartCondition(pI2CHandle);
 
 	//2. Check the SB flag in the SR1 Register
-	while(!I2C_GetFlagStatus(pI2CHandle -> pI2C, SR1_SB));
+	while(! (I2C_GetFlagStatus(pI2CHandle -> pI2C, SR1_SB)));
 
 	//3. Sent Slave address with r/w bit
 	I2C_RD_WR_SlaveAddr(pI2CHandle,SlaveAddress, WRITE);
 
 	//4.
-	while(!I2C_GetFlagStatus(pI2CHandle -> pI2C, SR1_ADDR));
+	while(! (I2C_GetFlagStatus(pI2CHandle -> pI2C, SR1_ADDR)));
 
 	//5.Clear ADDR Flag in SR1
 	I2C_ClearADDRFlag(pI2CHandle);
@@ -352,19 +350,18 @@ void I2C_MasterSendData(I2C_Handle *pI2CHandle, uint8_t *TxBuffer , uint32_t Len
 	//6.
 	while(Len > 0)
 	{
-		while(!I2C_GetFlagStatus(pI2CHandle -> pI2C, SR1_TxE));
+		while(! (I2C_GetFlagStatus(pI2CHandle -> pI2C, SR1_TxE)));
 		pI2CHandle -> pI2C -> I2C_DR = *TxBuffer;
 		TxBuffer++;
 		Len--;
 	}
 
 	//7.
-	while(!I2C_GetFlagStatus(pI2CHandle -> pI2C, SR1_TxE));
-	while(!I2C_GetFlagStatus(pI2CHandle -> pI2C, SR1_BTF));
+	while(! I2C_GetFlagStatus(pI2CHandle -> pI2C, SR1_TxE));
+	while(! I2C_GetFlagStatus(pI2CHandle -> pI2C, SR1_BTF));
 
 	//8.
-	if(pI2CHandle -> I2C_DataStore.sr == sr)
-		I2C_GetStopCondition(pI2CHandle);
+	I2C_GetStopCondition(pI2CHandle);
 }
 
 static void I2C_GetStartCondition(I2C_Handle *pI2CHandle)

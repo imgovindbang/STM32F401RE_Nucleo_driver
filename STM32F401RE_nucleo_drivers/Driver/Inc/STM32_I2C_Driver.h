@@ -176,7 +176,7 @@ void I2C_DeInit(I2C_Registers *pI2C);
 
 /* I2C send and received data*/
 
-void I2C_MasterSendData(I2C_Handle *pI2CHandle, uint8_t *TxBuffer , uint32_t Len, uint8_t SlaveAddress, uint8_t sr);
+void I2C_MasterSendData(I2C_Handle *pI2CHandle, uint8_t *TxBuffer , uint32_t Len, uint8_t SlaveAddress);
 
 void I2C_MasterReciveData(I2C_Handle *pI2CHandle, uint8_t *RxBuffer , uint32_t Len, uint8_t SlaveAddress, uint8_t sr);
 
@@ -207,7 +207,7 @@ void I2C_Appli_Event_CB(I2C_Handle *I2C_Handle, uint8_t I2C_EVENT_RX_COMP);
 
 /*								I2C API implementation for Interrupt handling																															*/
 
-/******************sa**********************************************************************************************************************************************/
+/****************************************************************************************************************************************************************/
 
 uint8_t I2C_MasterSendData_INT(I2C_Handle *pI2CHandle, uint8_t *TxBuffer , uint32_t Len, uint8_t SlaveAddress, uint8_t sr);
 
